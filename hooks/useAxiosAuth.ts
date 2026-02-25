@@ -9,6 +9,7 @@ export const useAxiosAuth = () => {
       const requestIntercept = axiosInstance.interceptors.request.use(
          async (config) => {
             const token = await getToken();
+            console.log("Token:", token);
             if (token) {
                config.headers["Authorization"] = `Bearer ${token}`;
             }
